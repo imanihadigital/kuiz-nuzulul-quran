@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kuis interaktif 20 soal tentang Nuzulul Quran. Uji pengetahuanmu di bulan Ramadan.">
+  <title>Jejak Nuzulul Quran</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%99%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root { --navy:#102b32; --deep:#092028; --green:#176858; --mint:#e9f4ed; --gold:#e8ba65; --ink:#18343a; --muted:#667b7d; --line:#dce8e2; }
+    * { box-sizing:border-box; }
+    body, button, input { font-family:"DM Sans",sans-serif; }
+    body { margin:0; min-height:100vh; background:radial-gradient(circle at 12% 14%,#1d5555 0,transparent 30%),radial-gradient(circle at 90% 78%,#123f43 0,transparent 33%),var(--deep); color:#fff; }
+    button { cursor:pointer; }
+    button:focus-visible,input:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+    .site-header { max-width:1120px; margin:auto; padding:28px 32px 0; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    .brand { display:flex; align-items:center; gap:10px; font-family:"Outfit",sans-serif; font-weight:700; font-size:19px; letter-spacing:-.03em; }
+    .brand-mark { width:34px; height:34px; border:1px solid rgba(232,186,101,.65); border-radius:11px; display:grid; place-items:center; color:var(--gold); }
+    .header-note { color:#a6c2be; font-size:13px; }
+    main { max-width:1120px; margin:0 auto; padding:38px 32px 70px; }
+    .layout { display:grid; grid-template-columns:minmax(245px,.78fr) minmax(0,1.22fr); gap:28px; align-items:stretch; }
+    .intro { padding:26px 20px 20px 4px; position:relative; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; color:var(--gold); font-size:12px; text-transform:uppercase; letter-spacing:.18em; font-weight:800; }
+    h1,h2,h3,p { margin-top:0; }
+    h1,h2,h3 { font-family:"Outfit",sans-serif; }
+    h1 { font-size:clamp(43px,5.4vw,72px); letter-spacing:-.055em; line-height:1.02; margin:18px 0 18px; max-width:460px; }
+    h1 em { font-style:normal; color:var(--gold); }
+    .intro-copy { color:#bdd3ce; line-height:1.75; font-size:15px; max-width:390px; }
+    .moon-art { height:206px; position:relative; margin-top:25px; overflow:hidden; }
+    .moon { position:absolute; left:53px; top:18px; width:126px; height:126px; border-radius:50%; background:var(--gold); box-shadow:0 0 60px rgba(232,186,101,.21); }
+    .moon:after { content:""; position:absolute; width:123px; height:123px; border-radius:50%; background:#123c40; left:40px; top:-20px; }
+    .star { position:absolute; color:var(--gold); font-size:20px; }
+    .star.one { left:231px; top:23px; }.star.two { left:16px; top:115px; font-size:13px; }.star.three { left:250px; top:124px; font-size:12px; }
+    .book { position:absolute; left:44px; bottom:1px; width:235px; height:55px; border-bottom:4px solid #d9ab5e; }
+    .book:before,.book:after { content:""; position:absolute; bottom:7px; width:105px; height:33px; border:3px solid #e8ba65; background:#f5dfab; }
+    .book:before { left:9px; border-radius:6px 4px 4px 18px; transform:skewY(8deg); }.book:after { right:9px; border-radius:4px 6px 18px 4px; transform:skewY(-8deg); }
+    .card { background:#fbfdf9; color:var(--ink); border-radius:26px; padding:clamp(25px,4vw,43px); box-shadow:0 24px 70px rgba(0,0,0,.18); min-height:550px; }
+    .screen[hidden] { display:none!important; }
+    .topline { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .pill { border-radius:100px; padding:8px 13px; background:var(--mint); color:var(--green); font-size:12px; font-weight:800; display:inline-flex; align-items:center; gap:6px; }
+    .tiny { color:var(--muted); font-size:13px; font-weight:700; }
+    .welcome h2,.result h2 { font-size:clamp(30px,3.4vw,42px); line-height:1.1; letter-spacing:-.04em; margin:32px 0 13px; }
+    .muted { color:var(--muted); line-height:1.7; font-size:15px; }
+    .field-label { display:block; font-size:13px; font-weight:800; margin:31px 0 10px; }
+    .name-input { width:100%; height:54px; border:1.5px solid var(--line); border-radius:12px; background:#fff; padding:0 16px; font-size:15px; color:var(--ink); }
+    .name-input::placeholder { color:#9cadab; }
+    .rules { margin:25px 0 28px; padding:18px; border-radius:14px; background:#f0f6f1; display:grid; gap:11px; color:#496864; font-size:13px; }
+    .rules span { display:flex; align-items:center; gap:10px; }.rules svg { width:16px; height:16px; color:var(--green); flex:none; }
+    .primary,.secondary { min-height:51px; border-radius:12px; border:0; padding:0 22px; font-size:14px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; gap:9px; transition:transform .2s,background .2s; }
+    .primary { background:var(--green); color:white; }.primary:hover { background:#105648; transform:translateY(-2px); }
+    .secondary { background:#eef4ef; color:var(--green); }.secondary:hover { background:#e1ece4; }
+    .primary svg,.secondary svg { width:17px; height:17px; }
+    .full { width:100%; }
+    .quiz-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:19px; }
+    .progress-track { height:8px; border-radius:10px; background:#e4ece7; overflow:hidden; }
+    .progress-fill { height:100%; width:5%; border-radius:10px; background:linear-gradient(90deg,#22846c,#e6b761); transition:width .3s; }
+    .quiz h2 { font-size:clamp(23px,2.8vw,32px); line-height:1.3; letter-spacing:-.025em; margin:34px 0 26px; min-height:85px; }
+    .options { display:grid; gap:11px; }
+    .option { width:100%; text-align:left; display:flex; align-items:center; gap:14px; padding:13px 16px; min-height:61px; border:1.5px solid var(--line); border-radius:13px; background:#fff; color:var(--ink); font-size:14px; font-weight:600; line-height:1.4; }
+    .option:hover { border-color:#77ad98; background:#f7fbf7; }.option.selected { border-color:var(--green); background:#e9f5ed; box-shadow:inset 0 0 0 1px var(--green); }
+    .letter { width:29px; height:29px; border-radius:8px; display:grid; place-items:center; flex:none; background:#edf3ee; color:var(--green); font-size:12px; font-weight:800; }
+    .selected .letter { background:var(--green); color:#fff; }
+    .quiz-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:30px; padding-top:20px; border-top:1px solid var(--line); }
+    .quiz-footer .secondary:disabled { opacity:.4; cursor:not-allowed; }
+    .score-circle { width:116px; height:116px; display:grid; place-content:center; margin:25px auto 12px; border-radius:50%; background:#e8f4e9; border:8px solid #c3e3ce; color:var(--green); text-align:center; }
+    .score-circle strong { font-family:"Outfit",sans-serif; font-size:36px; line-height:1; }.score-circle small { font-size:11px; font-weight:800; margin-top:4px; }
+    .result { text-align:center; }.result h2 { margin:14px 0 8px; }.result .muted { margin-bottom:18px; }
+    .review { text-align:left; margin:27px 0; max-height:250px; overflow:auto; border-top:1px solid var(--line); }
+    .review-item { padding:13px 2px; border-bottom:1px solid var(--line); font-size:13px; }
+    .review-item strong { display:block; margin-bottom:5px; }.review-item p { margin:4px 0; color:var(--muted); line-height:1.5; }
+    .correct { color:#167152; }.incorrect { color:#b15740; }
+    .site-footer { max-width:1120px; margin:auto; padding:0 32px 24px; color:#8faea9; font-size:12px; }
+    @media(max-width:780px) { .layout { grid-template-columns:1fr; gap:8px; }.intro { padding:10px 0 0; }.intro h1 { max-width:600px; }.moon-art { display:none; }.card { min-height:auto; }.site-header { padding-top:20px; } main { padding-top:25px; } }
+    @media(max-width:480px) { .site-header,main,.site-footer { padding-left:18px; padding-right:18px; }.header-note { display:none; }.card { border-radius:20px; padding:23px 20px; }.quiz h2 { min-height:0; margin:27px 0 22px; }.quiz-footer .primary,.quiz-footer .secondary { padding:0 13px; }.option { font-size:13px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i data-lucide="sparkles"></i></span><span>Jejak Ilmu</span>
+    </div>
+    <span class="header-note">Kuis spesial Ramadan ✦</span>
+  </header>
+
+  <main>
+    <div class="layout">
+      <section class="intro" aria-labelledby="page-title">
+        <span class="eyebrow"><i data-lucide="moon-star" style="width:16px;height:16px"></i> PERJALANAN PENGETAHUAN</span>
+        <h1 id="page-title">Jejak <em>Nuzulul Quran.</em></h1>
+        <p class="intro-copy">Jelajahi kisah turunnya Al-Qur’an melalui 20 pertanyaan. Mulai dari yang mudah, lalu tantang pengetahuanmu hingga akhir.</p>
+        <div class="moon-art" aria-hidden="true">
+          <div class="moon"></div>
+          <span class="star one">✦</span><span class="star two">✧</span><span class="star three">✦</span>
+          <div class="book"></div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Area permainan">
+        <div id="welcome-screen" class="screen welcome">
+          <div class="topline">
+            <span class="pill"><i data-lucide="book-open" style="width:14px;height:14px"></i> KUIS INTERAKTIF</span>
+            <span class="tiny">20 SOAL</span>
+          </div>
+          <h2>Siap memulai perjalanan?</h2>
+          <p class="muted">Masukkan namamu, lalu jawab satu soal di setiap layar. Kamu bebas kembali untuk mengubah jawaban sebelum melihat hasil.</p>
+          <form id="start-form">
+            <label class="field-label" for="player-name">Nama pemain</label>
+            <input id="player-name" class="name-input" type="text" maxlength="40" required placeholder="Tulis namamu di sini" autocomplete="name">
+            <div class="rules">
+              <span><i data-lucide="list-checks"></i> 20 soal dari tingkat mudah hingga sulit</span>
+              <span><i data-lucide="circle-check"></i> Setiap jawaban benar bernilai 5 poin</span>
+              <span><i data-lucide="refresh-cw"></i> Jawaban bisa diubah sebelum selesai</span>
+            </div>
+            <button class="primary full" type="submit">Mulai bermain <i data-lucide="arrow-right"></i></button>
+          </form>
+        </div>
+
+        <div id="quiz-screen" class="screen quiz" hidden>
+          <div class="quiz-top">
+            <span id="question-count" class="pill"></span>
+            <span id="difficulty" class="tiny"></span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Progres soal" aria-valuemin="0" aria-valuemax="20" aria-valuenow="1" id="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <h2 id="question-text"></h2>
+          <div id="options" class="options" role="group" aria-label="Pilihan jawaban"></div>
+          <div class="quiz-footer">
+            <button id="prev-button" class="secondary" type="button"><i data-lucide="arrow-left"></i> Sebelumnya</button>
+            <button id="next-button" class="primary" type="button">Berikutnya <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+
+        <div id="result-screen" class="screen result" hidden>
+          <span class="pill"><i data-lucide="award" style="width:14px;height:14px"></i> PERJALANAN SELESAI</span>
+          <div class="score-circle">
+            <strong id="final-score">0</strong><small>POIN</small>
+          </div>
+          <h2 id="result-heading">Luar biasa!</h2>
+          <p id="result-summary" class="muted"></p>
+          <div id="review" class="review" aria-label="Ulasan jawaban"></div>
+          <button id="restart-button" class="primary full" type="button"><i data-lucide="rotate-ccw"></i> Bermain lagi</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">Belajar, merenung, dan terus bertumbuh. ✦</footer>
+
+  <script>
+    const questions = [
+      {q:"Apa arti istilah “Nuzulul Quran”?",o:["Turunnya Al-Qur’an","Pembacaan Al-Qur’an","Penulisan Al-Qur’an","Penghafalan Al-Qur’an"],a:0,e:"Nuzul berarti turun; Nuzulul Quran merujuk pada turunnya Al-Qur’an."},
+      {q:"Al-Qur’an diturunkan kepada nabi siapa?",o:["Nabi Musa a.s.","Nabi Isa a.s.","Nabi Muhammad saw.","Nabi Ibrahim a.s."],a:2,e:"Al-Qur’an diwahyukan kepada Nabi Muhammad saw."},
+      {q:"Malaikat yang menyampaikan wahyu Al-Qur’an adalah…",o:["Mikail","Jibril","Israfil","Malik"],a:1,e:"Malaikat Jibril menyampaikan wahyu kepada Nabi Muhammad saw."},
+      {q:"Pada bulan apa umat Islam memperingati Nuzulul Quran?",o:["Muharram","Syawal","Rajab","Ramadan"],a:3,e:"Nuzulul Quran diperingati pada bulan Ramadan."},
+      {q:"Di mana Nabi Muhammad saw. menerima wahyu pertama?",o:["Gua Hira","Masjid Nabawi","Bukit Uhud","Gua Tsur"],a:0,e:"Wahyu pertama diterima di Gua Hira, dekat Makkah."},
+      {q:"Apa kata pertama dari wahyu yang diterima Nabi Muhammad saw.?",o:["Qul","Iqra’","Subhan","Alhamdu"],a:1,e:"Wahyu pertama dimulai dengan kata Iqra’, yang berarti “Bacalah”."},
+      {q:"Wahyu pertama merupakan ayat dari surah apa?",o:["Al-Fatihah","Al-Ikhlas","Al-‘Alaq","An-Nas"],a:2,e:"Ayat 1–5 Surah Al-‘Alaq dikenal sebagai wahyu pertama."},
+      {q:"Berapa ayat pertama dari Surah Al-‘Alaq yang diterima saat wahyu pertama?",o:["3 ayat","5 ayat","7 ayat","10 ayat"],a:1,e:"Wahyu pertama mencakup Surah Al-‘Alaq ayat 1–5."},
+      {q:"Apa nama malam yang disebut dalam Al-Qur’an sebagai malam diturunkannya Al-Qur’an?",o:["Lailatul Qadar","Malam Isra","Malam Arafah","Malam Asyura"],a:0,e:"Surah Al-Qadr menyebut turunnya Al-Qur’an pada Lailatul Qadar."},
+      {q:"Lailatul Qadar disebut lebih baik daripada…",o:["Seratus malam","Seribu bulan","Seribu hari","Satu abad"],a:1,e:"Surah Al-Qadr ayat 3 menyebutnya lebih baik daripada seribu bulan."},
+      {q:"Surah apa yang menyatakan bahwa Al-Qur’an diturunkan pada bulan Ramadan?",o:["Al-Baqarah ayat 185","Al-Kautsar ayat 1","Al-Fil ayat 1","Al-Ma’un ayat 7"],a:0,e:"Surah Al-Baqarah ayat 185 mengaitkan turunnya Al-Qur’an dengan Ramadan."},
+      {q:"Bagaimana wahyu Al-Qur’an disampaikan kepada Nabi Muhammad saw. selama masa kenabian?",o:["Sekaligus dalam satu hari","Secara bertahap","Hanya setiap Ramadan","Melalui tulisan sahabat"],a:1,e:"Wahyu diturunkan secara bertahap sesuai hikmah dan keadaan."},
+      {q:"Sekitar berapa lama proses turunnya wahyu Al-Qur’an kepada Nabi berlangsung?",o:["5 tahun","10 tahun","23 tahun","40 tahun"],a:2,e:"Proses pewahyuan berlangsung sekitar 23 tahun."},
+      {q:"Apa sebutan bagi ayat yang turun sebelum hijrah Nabi ke Madinah?",o:["Madaniyah","Makkiyah","Qudsi","Mutasyabih"],a:1,e:"Makkiyah merujuk pada wahyu yang turun sebelum hijrah, bukan semata lokasinya."},
+      {q:"Apa sebutan bagi ayat yang turun setelah hijrah Nabi ke Madinah?",o:["Makkiyah","Madaniyah","Mansukh","Muqatta’at"],a:1,e:"Madaniyah merujuk pada wahyu yang turun sesudah hijrah."},
+      {q:"Surah apa yang secara khusus menjelaskan Lailatul Qadar?",o:["Al-Qadr","Al-‘Asr","Al-Lahab","Al-Qari’ah"],a:0,e:"Surah Al-Qadr menjelaskan keutamaan Lailatul Qadar."},
+      {q:"Dalam Surah Al-Qadr, sampai kapan malam itu disebut penuh kesejahteraan?",o:["Hingga tengah malam","Hingga terbit fajar","Hingga matahari terbenam","Hingga salat Isya"],a:1,e:"Surah Al-Qadr ayat 5 menyebut kesejahteraan hingga terbit fajar."},
+      {q:"Apa makna utama “asbabun nuzul” dalam kajian Al-Qur’an?",o:["Aturan membaca Al-Qur’an","Sebab atau latar turunnya ayat","Urutan panjang surah","Nama para penghafal"],a:1,e:"Asbabun nuzul membahas sebab atau latar peristiwa turunnya ayat tertentu."},
+      {q:"Surah mana yang menyebut Al-Qur’an diturunkan pada malam yang diberkahi?",o:["Ad-Dukhan ayat 3","Al-Fil ayat 3","An-Nas ayat 3","Al-Kafirun ayat 3"],a:0,e:"Surah Ad-Dukhan ayat 3 menyebut turunnya Al-Qur’an pada malam yang diberkahi."},
+      {q:"Menurut Surah Al-Isra ayat 106, salah satu hikmah Al-Qur’an diturunkan berangsur-angsur adalah…",o:["Agar tidak perlu dibaca","Agar dibacakan kepada manusia secara perlahan","Agar hanya diketahui sedikit orang","Agar urutan ayat dapat diubah"],a:1,e:"Al-Isra ayat 106 menjelaskan Al-Qur’an dipisah-pisahkan agar dibacakan kepada manusia secara perlahan."}
+    ];
+
+    const $ = id => document.getElementById(id);
+    let player = "", current = 0, answers = Array(questions.length).fill(null);
+
+    function icons() { if (window.lucide) lucide.createIcons(); }
+
+    function show(id) {
+      ["welcome-screen","quiz-screen","result-screen"].forEach(s => $(s).hidden = s !== id);
+    }
+
+    function renderQuestion() {
+      const item = questions[current];
+      $("question-count").textContent = `Soal ${current+1} dari ${questions.length}`;
+      $("difficulty").textContent = current < 7 ? "TINGKAT MUDAH" : current < 14 ? "TINGKAT MENENGAH" : "TINGKAT SULIT";
+      $("progress-fill").style.width = `${(current+1)/questions.length*100}%`;
+      $("progress-track").setAttribute("aria-valuenow", current+1);
+      $("question-text").textContent = item.q;
+      $("options").innerHTML = "";
+      item.o.forEach((text,i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option" + (answers[current]===i ? " selected" : "");
+        btn.setAttribute("aria-pressed", answers[current]===i ? "true" : "false");
+        const letter = document.createElement("span"); letter.className = "letter"; letter.textContent = "ABCD"[i];
+        const label = document.createElement("span"); label.textContent = text;
+        btn.append(letter, label);
+        btn.addEventListener("click", () => { answers[current] = i; renderQuestion(); });
+        $("options").appendChild(btn);
+      });
+      $("prev-button").disabled = current === 0;
+      $("next-button").innerHTML = current === questions.length-1
+        ? 'Lihat hasil <i data-lucide="arrow-right"></i>'
+        : 'Berikutnya <i data-lucide="arrow-right"></i>';
+      icons();
+    }
+
+    function renderResult() {
+      const correct = answers.reduce((sum,value,i) => sum + (value === questions[i].a ? 1 : 0), 0);
+      $("final-score").textContent = correct * 5;
+      $("result-heading").textContent = correct >= 17 ? "Luar biasa, "+player+"!" : correct >= 10 ? "Bagus sekali, "+player+"!" : "Terus semangat, "+player+"!";
+      $("result-summary").textContent = `Kamu menjawab ${correct} dari 20 soal dengan benar. Lihat ulasan di bawah untuk belajar lebih jauh.`;
+      $("review").innerHTML = "";
+      questions.forEach((item,i) => {
+        const row = document.createElement("div"); row.className = "review-item";
+        const heading = document.createElement("strong"); heading.textContent = `${i+1}. ${item.q}`;
+        const response = document.createElement("p"); response.className = answers[i]===item.a ? "correct" : "incorrect";
+        response.textContent = `Jawabanmu: ${answers[i]===null ? "Belum dijawab" : item.o[answers[i]]} ${answers[i]===item.a ? "✓" : "✗"}`;
+        const explanation = document.createElement("p");
+        explanation.textContent = `Jawaban benar: ${item.o[item.a]}. ${item.e}`;
+        row.append(heading, response, explanation);
+        $("review").appendChild(row);
+      });
+      $("review").scrollTop = 0;
+      show("result-screen");
+    }
+
+    $("start-form").addEventListener("submit", e => {
+      e.preventDefault();
+      player = $("player-name").value.trim();
+      if (!player) { $("player-name").focus(); return; }
+      current = 0;
+      answers = Array(questions.length).fill(null);
+      show("quiz-screen");
+      renderQuestion();
+    });
+    $("prev-button").addEventListener("click", () => { if (current > 0) { current--; renderQuestion(); } });
+    $("next-button").addEventListener("click", () => {
+      if (current < questions.length-1) { current++; renderQuestion(); } else renderResult();
+    });
+    $("restart-button").addEventListener("click", () => {
+      $("player-name").value = "";
+      show("welcome-screen");
+      $("player-name").focus();
+    });
+
+    icons();
+  </script>
+</body>
+</html>
